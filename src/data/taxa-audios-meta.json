@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 2,
+  "slug": "taxa-ou-bomba",
+  "title": "Taxa ou Bomba",
+  "fps": 30,
+  "paddingFrames": 12,
+  "outroFrames": 60,
+  "modelId": "eleven_multilingual_v2",
+  "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+  "generatedAt": "2026-11-26T22:54:19.998Z",
+  "narrationFrames": 1152,
+  "totalFrames": 1212,
+  "totalSeconds": 40.4,
+  "scenes": [
+    {
+      "id": "taxa_cena1",
+      "file": "audio/taxa_cena1.mp3",
+      "durationSeconds": 6.165,
+      "durationInFrames": 197,
+      "startFrame": 0,
+      "startSeconds": 0
+    },
+    {
+      "id": "taxa_cena2",
+      "file": "audio/taxa_cena2.mp3",
+      "durationSeconds": 6.034,
+      "durationInFrames": 194,
+      "startFrame": 197,
+      "startSeconds": 6.567
+    },
+    {
+      "id": "taxa_cena3",
+      "file": "audio/taxa_cena3.mp3",
+      "durationSeconds": 8.856,
+      "durationInFrames": 278,
+      "startFrame": 391,
+      "startSeconds": 13.033
+    },
+    {
+      "id": "taxa_cena4",
+      "file": "audio/taxa_cena4.mp3",
+      "durationSeconds": 6.818,
+      "durationInFrames": 217,
+      "startFrame": 669,
+      "startSeconds": 22.3
+    },
+    {
+      "id": "taxa_cena5",
+      "file": "audio/taxa_cena5.mp3",
+      "durationSeconds": 8.438,
+      "durationInFrames": 266,
+      "startFrame": 886,
+      "startSeconds": 29.533
+    }
+  ]
+}

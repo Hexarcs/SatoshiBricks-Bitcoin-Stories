@@ -1,0 +1,103 @@
+{
+	"schemaVersion": 1,
+	"id": "TaxaOuBomba",
+	"slug": "taxa-ou-bomba",
+	"title": "Taxa ou Bomba",
+	"kicker": "TAXA OU BOMBA",
+	"width": 1080,
+	"height": 1920,
+	"fps": 30,
+	"paddingFrames": 12,
+	"audioDir": "audio",
+	"metaFile": "src/data/taxa-audios-meta.json",
+	"output": "out/taxa-ou-bomba.mp4",
+	"validationFrames": [
+		{"name": "facilidade", "scene": "taxa_cena1", "at": 0.5},
+		{"name": "tanque", "scene": "taxa_cena2", "at": 0.5},
+		{"name": "aviao", "scene": "taxa_cena3", "at": 0.72},
+		{"name": "impostos", "scene": "taxa_cena4", "at": 0.55},
+		{"name": "codigo-aberto", "scene": "taxa_cena5", "at": 0.5},
+		{"name": "hexarcs", "frame": 1211}
+	],
+	"voice": {
+		"id": "JBFqnCBsd6RMkjVDRZzb",
+		"model": "eleven_multilingual_v2"
+	},
+	"outro": {
+		"frames": 60,
+		"logo": "brand/hexarcs.png",
+		"tagline": "TRABALHAR EM PAZ."
+	},
+	"scenes": [
+		{
+			"id": "taxa_cena1",
+			"builder": "facilidade",
+			"title": "Recusa a Taxa",
+			"narration": "Tem lojista que se recusa a pagar a taxa que o estado impõe e toca o próprio negócio de porta aberta.",
+			"overlay": {
+				"lines": [
+					{"text": "RECUSA"},
+					{"text": "A TAXA", "accent": true}
+				],
+				"sub": "o lojista toca o negócio de porta aberta",
+				"accent": "#f7931a"
+			}
+		},
+		{
+			"id": "taxa_cena2",
+			"builder": "tanqueRepelido",
+			"title": "Tanque Repelido",
+			"narration": "Quando o tanque chega na porta exigindo o pagamento, um jato de água simples faz a máquina recuar.",
+			"overlay": {
+				"lines": [
+					{"text": "TANQUE"},
+					{"text": "REPELIDO", "accent": true}
+				],
+				"sub": "um jato de água faz a máquina recuar",
+				"accent": "#7ed957"
+			}
+		},
+		{
+			"id": "taxa_cena3",
+			"builder": "aviaoBombardeia",
+			"title": "O Avião Bombardeia",
+			"narration": "Sem conseguir cobrar pela porta, o estado manda o avião. Mas destruir a loja não destrói a ideia de quem só queria trabalhar em paz.",
+			"overlay": {
+				"lines": [
+					{"text": "O ESTADO"},
+					{"text": "BOMBARDEIA", "accent": true}
+				],
+				"sub": "destruir a loja não apaga a ideia",
+				"accent": "#d63b32"
+			}
+		},
+		{
+			"id": "taxa_cena4",
+			"builder": "impostosBitcoin",
+			"title": "Impostos e Bitcoin",
+			"narration": "Mas não precisa ser guerra: dá pra pagar o imposto certinho e aceitar bitcoin no caixa ao mesmo tempo.",
+			"overlay": {
+				"lines": [
+					{"text": "PAGUE O IMPOSTO"},
+					{"text": "ACEITE BITCOIN", "accent": true}
+				],
+				"sub": "as duas coisas andam juntas",
+				"accent": "#7ed957"
+			}
+		},
+		{
+			"id": "taxa_cena5",
+			"builder": "codigoAberto",
+			"title": "Código Aberto",
+			"narration": "E dá pra fazer tudo com software de código aberto — transparente e sem mensalidade — que ajuda o lojista a cuidar do imposto e do bitcoin.",
+			"overlay": {
+				"lines": [
+					{"text": "CÓDIGO ABERTO"},
+					{"text": "AJUDA", "accent": true}
+				],
+				"sub": "transparente • sem mensalidade",
+				"accent": "#4ee0cf"
+			}
+		}
+	]
+}

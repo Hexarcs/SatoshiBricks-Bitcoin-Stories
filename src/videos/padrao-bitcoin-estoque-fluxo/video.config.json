@@ -1,0 +1,114 @@
+{
+	"schemaVersion": 1,
+	"id": "PadraoBitcoinEstoqueFluxo",
+	"slug": "padrao-bitcoin-estoque-fluxo",
+	"title": "Padrão Bitcoin: Estoque e Fluxo",
+	"kicker": "PADRÃO BITCOIN: ESTOQUE E FLUXO",
+	"width": 1080,
+	"height": 1920,
+	"fps": 30,
+	"paddingFrames": 12,
+	"audioDir": "audio",
+	"metaFile": "src/data/pb1-audios-meta.json",
+	"output": "out/padrao-bitcoin-estoque-fluxo.mp4",
+	"validationFrames": [
+		{"name": "estoque-fluxo", "scene": "pb1_cena1", "at": 0.55},
+		{"name": "preferencia-temporal", "scene": "pb1_cena3", "at": 0.5},
+		{"name": "hexarcs", "frame": 1608}
+	],
+	"voice": {
+		"id": "JBFqnCBsd6RMkjVDRZzb",
+		"model": "eleven_multilingual_v2"
+	},
+	"outro": {
+		"frames": 60,
+		"logo": "brand/hexarcs.png",
+		"tagline": "POUPAR É CONSTRUIR."
+	},
+	"scenes": [
+		{
+			"id": "pb1_cena1",
+			"builder": "estoqueFluxo",
+			"title": "Estoque e Fluxo",
+			"narration": "No Padrão Bitcoin, entender estoque e fluxo muda a forma como você enxerga qualquer coisa que guarda valor.",
+			"overlay": {
+				"lines": [
+					{"text": "ESTOQUE"},
+					{"text": "E FLUXO", "accent": true}
+				],
+				"sub": "o que você guarda • o que entra de novo",
+				"accent": "#f7931a"
+			}
+		},
+		{
+			"id": "pb1_cena2",
+			"builder": "diluicao",
+			"title": "Diluição",
+			"narration": "Estoque é tudo o que já existe acumulado; fluxo é o quanto de novo entra no mercado. Quando o fluxo novo é grande demais perto do estoque, o valor dilui.",
+			"overlay": {
+				"lines": [
+					{"text": "FLUXO GRANDE"},
+					{"text": "VALOR DILUI", "accent": true}
+				],
+				"sub": "muito novo perto do estoque",
+				"accent": "#d63b32"
+			}
+		},
+		{
+			"id": "pb1_cena3",
+			"builder": "preferenciaTemporal",
+			"title": "Preferência Temporal",
+			"narration": "Isso conversa direto com a preferência temporal: o peso que você dá ao hoje em comparação ao amanhã.",
+			"overlay": {
+				"lines": [
+					{"text": "HOJE"},
+					{"text": "OU AMANHÃ?", "accent": true}
+				],
+				"sub": "o peso do hoje diante do amanhã",
+				"accent": "#ffb340"
+			}
+		},
+		{
+			"id": "pb1_cena4",
+			"builder": "blocoEncolhe",
+			"title": "O Valor Derrete",
+			"narration": "Quando a moeda perde poder de compra rápido, quem trabalha é empurrado para o imediatismo — gastar hoje antes que o valor derreta.",
+			"overlay": {
+				"lines": [
+					{"text": "GASTAR HOJE"},
+					{"text": "VALOR DERRETE", "accent": true}
+				],
+				"sub": "imediatismo • poder de compra caindo",
+				"accent": "#ff6a55"
+			}
+		},
+		{
+			"id": "pb1_cena5",
+			"builder": "moedaEscassa",
+			"title": "Oferta Escassa",
+			"narration": "Já uma moeda com oferta escassa e previsível favorece quem pensa no longo prazo, poupa e constrói com mais calma.",
+			"overlay": {
+				"lines": [
+					{"text": "OFERTA ESCASSA"},
+					{"text": "LONGO PRAZO", "accent": true}
+				],
+				"sub": "poupar e construir com calma",
+				"accent": "#7ed957"
+			}
+		},
+		{
+			"id": "pb1_cena6",
+			"builder": "decisoesSolidas",
+			"title": "Decisões Sólidas",
+			"narration": "Entender estoque, fluxo e preferência temporal ajuda você a tomar decisões mais sólidas — tanto no que guarda quanto no que constrói.",
+			"overlay": {
+				"lines": [
+					{"text": "DECISÕES"},
+					{"text": "SÓLIDAS", "accent": true}
+				],
+				"sub": "no que guarda e no que constrói",
+				"accent": "#f7931a"
+			}
+		}
+	]
+}
