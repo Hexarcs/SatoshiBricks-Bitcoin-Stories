@@ -1,0 +1,348 @@
+{
+  "schema_version": 1,
+  "title": "O Rei da Impressora",
+  "slug": "rei-da-impressora",
+  "description": "Curta vertical voxel sobre um rei que descobre que a impressora não gosta de pressa — e que a inflação não respeita coroa.",
+  "video": {
+    "container": "mp4",
+    "codec": "libx264",
+    "pixel_format": "yuv420p",
+    "audio": false,
+    "an": true,
+    "safe_area": {
+      "horizontal_ratio": 0.07,
+      "top_ratio": 0.09,
+      "bottom_cta_ratio": 0.20
+    },
+    "modes": {
+      "preview": {
+        "width": 540,
+        "height": 960,
+        "fps": 24,
+        "crf": 20,
+        "preset": "veryfast",
+        "output": "output/preview_vertical.mp4"
+      },
+      "final": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 60,
+        "crf": 16,
+        "preset": "medium",
+        "output": "output/final_mute.mp4"
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "trono",
+      "title": "O Trono",
+      "duration": 4.0,
+      "text": "O REI DA IMPRESSORA",
+      "palette": "royal",
+      "text_style": {
+        "y": 0.145,
+        "max_width_ratio": 0.86,
+        "max_lines": 2,
+        "fill": "#FFF7DF",
+        "stroke": "#080A12",
+        "accent": "#F4C542",
+        "accent_first_line": true,
+        "enter": 0.28,
+        "exit": 0.18
+      },
+      "cues": [
+        {
+          "id": "orbit_start",
+          "offset": 0.0,
+          "type": "camera",
+          "label": "Órbita lenta do trono",
+          "narration_hint": "Abrir com apresentação solene do Rei.",
+          "sfx_hint": "drone real + sino distante"
+        },
+        {
+          "id": "particles_rise",
+          "offset": 0.05,
+          "type": "vfx",
+          "label": "Folhas e partículas douradas sobem",
+          "narration_hint": "O reino funciona em harmonia.",
+          "sfx_hint": "farfalhar de folhas + shimmer"
+        },
+        {
+          "id": "title_reveal",
+          "offset": 0.28,
+          "type": "text",
+          "label": "Título entra na tela",
+          "narration_hint": "O REI DA IMPRESSORA.",
+          "sfx_hint": "impacto suave + brilho"
+        },
+        {
+          "id": "crown_glint",
+          "offset": 2.45,
+          "type": "vfx",
+          "label": "Brilho da coroa",
+          "narration_hint": "Ele acha que domina a tecnologia.",
+          "sfx_hint": "tinkle de ouro"
+        }
+      ]
+    },
+    {
+      "id": "atolamento",
+      "title": "17:59",
+      "duration": 6.0,
+      "text": "17:59 - \"SÓ UMA CÓPIA RÁPIDA\"",
+      "palette": "alarm",
+      "text_style": {
+        "y": 0.12,
+        "max_width_ratio": 0.86,
+        "max_lines": 3,
+        "fill": "#FFF4E2",
+        "stroke": "#120707",
+        "accent": "#FF4B3E",
+        "accent_first_line": true,
+        "enter": 0.22,
+        "exit": 0.18
+      },
+      "cues": [
+        {
+          "id": "papers_start",
+          "offset": 0.18,
+          "type": "vfx",
+          "label": "Primeiros blocos de papel despencam",
+          "narration_hint": "Só uma cópia. Só uma.",
+          "sfx_hint": "whoosh + impacto de papel"
+        },
+        {
+          "id": "led_alarm",
+          "offset": 0.72,
+          "type": "vfx",
+          "label": "LED vermelho começa a piscar",
+          "narration_hint": "A impressora discorda.",
+          "sfx_hint": "beep de erro curto"
+        },
+        {
+          "id": "shake_build",
+          "offset": 1.15,
+          "type": "camera",
+          "label": "Tremor de câmera começa a subir",
+          "narration_hint": "O caos está só começando.",
+          "sfx_hint": "rumble crescente"
+        },
+        {
+          "id": "pile_cover",
+          "offset": 3.0,
+          "type": "vfx",
+          "label": "Pilhas de papel cobrem a impressora",
+          "narration_hint": "A cópia virou uma avalanche.",
+          "sfx_hint": "papelada + engasgo mecânico"
+        },
+        {
+          "id": "chaos_peak",
+          "offset": 5.05,
+          "type": "peak",
+          "label": "Pico do atolamento",
+          "narration_hint": "17:59. O prazo era agora.",
+          "sfx_hint": "buzz + impacto final"
+        }
+      ]
+    },
+    {
+      "id": "modo_turbo",
+      "title": "Modo Turbo",
+      "duration": 6.0,
+      "text": "ATIVANDO MODO TURBO",
+      "palette": "turbo",
+      "text_style": {
+        "y": 0.13,
+        "max_width_ratio": 0.86,
+        "max_lines": 2,
+        "fill": "#F2FFF9",
+        "stroke": "#04100D",
+        "accent": "#48F5B4",
+        "accent_first_line": true,
+        "enter": 0.2,
+        "exit": 0.16
+      },
+      "cues": [
+        {
+          "id": "belt_on",
+          "offset": 0.12,
+          "type": "vfx",
+          "label": "Esteira liga em ritmo baixo",
+          "narration_hint": "Se o papel não vem, a esteira resolve.",
+          "sfx_hint": "motor ligando"
+        },
+        {
+          "id": "turbo_ramp",
+          "offset": 1.2,
+          "type": "camera",
+          "label": "Aceleração progressiva da esteira",
+          "narration_hint": "Mais rápido. Muito mais rápido.",
+          "sfx_hint": "servo subindo de tom"
+        },
+        {
+          "id": "first_stack",
+          "offset": 1.45,
+          "type": "vfx",
+          "label": "Primeira pilha organizada nasce",
+          "narration_hint": "Ordem saindo do caos.",
+          "sfx_hint": "thunk limpo"
+        },
+        {
+          "id": "turbo_climax",
+          "offset": 4.45,
+          "type": "peak",
+          "label": "Turbo máximo: papel em ritmo crescente",
+          "narration_hint": "O reino inteiro imprimindo.",
+          "sfx_hint": "whoosh + clacks acelerados"
+        },
+        {
+          "id": "stacks_complete",
+          "offset": 5.45,
+          "type": "vfx",
+          "label": "Pilhas completas e alinhadas",
+          "narration_hint": "Perfeição industrial.",
+          "sfx_hint": "fanfarra curta de máquina"
+        }
+      ]
+    },
+    {
+      "id": "reinado",
+      "title": "O Reinado",
+      "duration": 4.0,
+      "text": "",
+      "palette": "reign",
+      "text_style": {
+        "protect_lower_third": true,
+        "bottom_fade": 0.42
+      },
+      "cues": [
+        {
+          "id": "wide_reveal",
+          "offset": 0.0,
+          "type": "camera",
+          "label": "Plano aberto revela a torre de papel",
+          "narration_hint": "No topo, o Rei contempla sua obra.",
+          "sfx_hint": "coro suave + vento"
+        },
+        {
+          "id": "stable_pullback",
+          "offset": 0.55,
+          "type": "camera",
+          "label": "Pull-back estável e sem shake",
+          "narration_hint": "Ordem. Poder. Papel.",
+          "sfx_hint": "sub-bass discreto"
+        },
+        {
+          "id": "crown_glint",
+          "offset": 1.35,
+          "type": "vfx",
+          "label": "Coroa em destaque com brilho dourado",
+          "narration_hint": "O Rei da Impressora.",
+          "sfx_hint": "sino + shimmer dourado"
+        },
+        {
+          "id": "cta_safe_hold",
+          "offset": 2.1,
+          "type": "layout",
+          "label": "Área inferior livre para legenda/CTA",
+          "narration_hint": "Mas o reino ainda parece estável.",
+          "sfx_hint": "cauda musical"
+        }
+      ]
+    },
+    {
+      "id": "inflacao",
+      "title": "A Inflação",
+      "duration": 4.0,
+      "text": "A INFLAÇÃO CHEGOU AO REINO",
+      "palette": "inflation",
+      "text_style": {
+        "y": 0.115,
+        "max_width_ratio": 0.86,
+        "max_lines": 2,
+        "fill": "#FFF2DF",
+        "stroke": "#180405",
+        "accent": "#FF5A32",
+        "accent_first_line": true,
+        "enter": 0.16,
+        "exit": 0.12
+      },
+      "cues": [
+        {
+          "id": "price_spike",
+          "offset": 0.0,
+          "type": "peak",
+          "label": "Preços disparam no reino",
+          "narration_hint": "O papel virou ouro. E o ouro virou pó.",
+          "sfx_hint": "alarme econômico + impacto grave"
+        },
+        {
+          "id": "tower_crack",
+          "offset": 0.55,
+          "type": "vfx",
+          "label": "Torre de papel racha e entorta",
+          "narration_hint": "A riqueza do reino estava toda em resmas.",
+          "sfx_hint": "madeira/estrutura estalando"
+        },
+        {
+          "id": "coins_rain",
+          "offset": 1.15,
+          "type": "vfx",
+          "label": "Moedas e papel voam pelo ar",
+          "narration_hint": "O dinheiro perdeu o valor.",
+          "sfx_hint": "chuva metálica + papéis"
+        },
+        {
+          "id": "king_panic",
+          "offset": 2.2,
+          "type": "vfx",
+          "label": "O Rei tenta segurar a coroa",
+          "narration_hint": "Até a coroa ficou caríssima.",
+          "sfx_hint": "coroa tilintando + grito cômico"
+        },
+        {
+          "id": "reign_collapse",
+          "offset": 3.25,
+          "type": "peak",
+          "label": "Caos total no reinado",
+          "narration_hint": "O império do papel não resistiu à inflação.",
+          "sfx_hint": "colapso + caixa registradora"
+        }
+      ]
+    },
+    {
+      "id": "hexarcs_outro",
+      "title": "Hexarcs",
+      "duration": 2.0,
+      "text": "",
+      "palette": "brand",
+      "logo": {
+        "asset": "assets/brand/hexarcs.png",
+        "width_ratio": 0.66,
+        "y_ratio": 0.47,
+        "enter": 0.05,
+        "fade_in": 0.28
+      },
+      "text_style": {},
+      "cues": [
+        {
+          "id": "logo_reveal",
+          "offset": 0.05,
+          "type": "brand",
+          "label": "Logo Hexarcs entra",
+          "narration_hint": "Assinatura final.",
+          "sfx_hint": "impacto suave + shimmer"
+        },
+        {
+          "id": "brand_hold",
+          "offset": 0.35,
+          "type": "brand",
+          "label": "Logo Hexarcs em hold",
+          "narration_hint": "Hexarcs.",
+          "sfx_hint": "assinatura sonora"
+        }
+      ]
+    }
+  ]
+}
