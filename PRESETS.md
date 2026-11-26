@@ -1,4 +1,4 @@
-# PRESETS — catálogo de cenas e objetos
+# PRESETS — SatoshiBricks (Bitcoin Stories)
 
 Este arquivo existe para que um agente escolha cenas sem ler o motor.
 Leia apenas este catálogo + `TEMPLATE.md` + a config do vídeo.

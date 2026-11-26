@@ -1,4 +1,4 @@
-# TEMPLATE — criar o próximo vídeo
+# TEMPLATE — SatoshiBricks (Bitcoin Stories)
 
 Este projeto é um template: o motor 3D, o áudio, as legendas e o render
 ficam congelados; cada vídeo é uma **config + cenas** em

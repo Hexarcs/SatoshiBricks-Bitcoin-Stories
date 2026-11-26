@@ -1,10 +1,20 @@
-# Template de vídeos voxel — Remotion
+# SatoshiBricks — Bitcoin Stories
 
-Vídeos verticais 1080×1920 (9:16), 30 fps, renderizados com Remotion e uma
-mini-engine 3D própria em **Canvas 2D** (projeção perspectiva, painter's
-algorithm, voxels, câmera orbital, partículas e billboards). A narração em
-PT-BR é gerada com ElevenLabs (`eleven_multilingual_v2`) e sincronizada
-por cena.
+**Little blocks. Hard money.**
+
+SatoshiBricks is a Bitcoin-native voxel video engine built with Remotion
+and a custom Canvas 2D renderer. It turns economic ideas into short
+vertical films (1080×1920, 30 fps, H.264/AAC) starring blocky characters,
+orange coins, and dark-wood rooms — with ElevenLabs narration, captions,
+and a branded outro. Repository: `SatoshiBricks-Bitcoin-Stories`.
+
+## Português (BR)
+
+SatoshiBricks é uma engine de vídeos voxel nativa em Bitcoin, feita com
+Remotion e um renderizador próprio em Canvas 2D. Transforma ideias
+econômicas em curtas verticais (1080×1920, 30 fps, H.264/AAC) com
+personagens de bloco, moedas laranja e cenários de madeira escura — com
+narração ElevenLabs, legendas e encerramento de marca sincronizados.
 
 O projeto agora tem três composições e uma estrutura de template:
 **motor congelado + config por vídeo + scripts de áudio/validação/render**.
@@ -53,6 +63,7 @@ scripts/new-video.mjs       scaffold de novo vídeo
 TEMPLATE.md                 guia do template
 PRESETS.md                  catálogo de cenas/objetos
 CLAUDE.md                   instruções para agentes
+DESCRIPTIONS.md             copy para GitHub/YouTube (EN first, PT-BR)
 ```
 
 ## Cenas
@@ -125,10 +136,12 @@ Atalho legado: `npm run render` renderiza o Rei.
 ## Template
 
 - `TEMPLATE.md` — fluxo, contrato da config, armadilhas e o que não mexer.
-- `PRESETS.md` — catálogo de cenas do Rei e do Lojista, objetos e contrato
-  de `SceneSpec`.
+- `PRESETS.md` — catálogo de cenas do Rei, Lojista e Elisão, objetos e
+  contrato de `SceneSpec`.
 - `CLAUDE.md` — regras para futuros agentes: ler só a config e o catálogo,
   manter o motor congelado, não regerar áudio sem necessidade.
+- `DESCRIPTIONS.md` — copy pack para GitHub/YouTube/canal, em inglês com
+  alternativa PT-BR (repo, README, bio e os três vídeos).
 
 ## Áudio
 

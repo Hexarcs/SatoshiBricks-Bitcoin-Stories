@@ -1,11 +1,11 @@
-# CLAUDE.md — instruções do template
+# CLAUDE.md — SatoshiBricks (Bitcoin Stories)
 
 ## O que é este projeto
 
-Template de vídeos verticais voxel (1080×1920, 30 fps) em **Remotion +
-engine 3D própria em Canvas 2D**. Não usa Three.js/React Three Fiber.
-Cada vídeo é uma config + cenas; o motor, as legendas, o áudio e o render
-são compartilhados.
+**SatoshiBricks — Bitcoin Stories** é um template de vídeos verticais voxel
+(1080×1920, 30 fps) em **Remotion + engine 3D própria em Canvas 2D**. Não
+usa Three.js/React Three Fiber. Cada vídeo é uma config + cenas; o motor,
+as legendas, o áudio e o render são compartilhados.
 
 ## Leia primeiro (economia de contexto)
 

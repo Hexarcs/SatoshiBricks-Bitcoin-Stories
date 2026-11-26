@@ -1,7 +1,8 @@
 {
-  "name": "videos-bitcoin-memes",
+  "name": "satoshi-bricks-bitcoin-stories",
   "version": "1.0.0",
   "private": true,
+  "description": "SatoshiBricks — Bitcoin Stories: a Bitcoin-native voxel video engine built with Remotion + Canvas 2D.",
   "type": "module",
   "scripts": {
     "audio": "node scripts/generate-audio.mjs",
