@@ -2,6 +2,8 @@
 
 **Little blocks. Hard money.**
 
+[Read in Portuguese (BR)](#português-br)
+
 SatoshiBricks is a Bitcoin-native voxel video engine built with Remotion
 and a custom Canvas 2D renderer. It turns economic ideas into short
 vertical films (1080×1920, 30 fps, H.264/AAC) starring blocky characters,
