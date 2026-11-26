@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 2,
+  "slug": "rei-da-impressora",
+  "title": "O Rei da Impressora",
+  "fps": 30,
+  "paddingFrames": 12,
+  "outroFrames": 60,
+  "modelId": "eleven_multilingual_v2",
+  "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+  "generatedAt": "2026-11-26T16:06:34.328Z",
+  "narrationFrames": 2081,
+  "totalFrames": 2141,
+  "totalSeconds": 71.367,
+  "scenes": [
+    {
+      "id": "cena1",
+      "file": "videos/rei-da-impressora/audio/cena1.mp3",
+      "durationSeconds": 5.851,
+      "durationInFrames": 188,
+      "startFrame": 0,
+      "startSeconds": 0
+    },
+    {
+      "id": "cena2",
+      "file": "videos/rei-da-impressora/audio/cena2.mp3",
+      "durationSeconds": 14.864,
+      "durationInFrames": 458,
+      "startFrame": 188,
+      "startSeconds": 6.267
+    },
+    {
+      "id": "cena3",
+      "file": "videos/rei-da-impressora/audio/cena3.mp3",
+      "durationSeconds": 13.322,
+      "durationInFrames": 412,
+      "startFrame": 646,
+      "startSeconds": 21.533
+    },
+    {
+      "id": "cena4",
+      "file": "videos/rei-da-impressora/audio/cena4.mp3",
+      "durationSeconds": 14.472,
+      "durationInFrames": 447,
+      "startFrame": 1058,
+      "startSeconds": 35.267
+    },
+    {
+      "id": "cena5",
+      "file": "videos/rei-da-impressora/audio/cena5.mp3",
+      "durationSeconds": 7.758,
+      "durationInFrames": 245,
+      "startFrame": 1505,
+      "startSeconds": 50.167
+    },
+    {
+      "id": "cena6",
+      "file": "videos/rei-da-impressora/audio/cena6.mp3",
+      "durationSeconds": 10.632,
+      "durationInFrames": 331,
+      "startFrame": 1750,
+      "startSeconds": 58.333
+    }
+  ]
+}

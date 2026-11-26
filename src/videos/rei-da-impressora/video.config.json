@@ -1,0 +1,115 @@
+{
+	"schemaVersion": 1,
+	"id": "ReiDaImpressora",
+	"slug": "rei-da-impressora",
+	"title": "O Rei da Impressora",
+	"kicker": "O REI DA IMPRESSORA",
+	"width": 1080,
+	"height": 1920,
+	"fps": 30,
+	"paddingFrames": 12,
+	"output": "out/rei-da-impressora-com-audio.mp4",
+	"validationFrames": [
+		{"name": "cena-principal", "scene": "cena1", "at": 0.36},
+		{"name": "caos", "scene": "cena6", "at": 0.55},
+		{"name": "hexarcs", "frame": 2110}
+	],
+	"voice": {
+		"id": "JBFqnCBsd6RMkjVDRZzb",
+		"model": "eleven_multilingual_v2"
+	},
+	"outro": {
+		"frames": 60,
+		"logo": "brand/hexarcs.png",
+		"tagline": "LIBERDADE NA PRÁTICA"
+	},
+	"scenes": [
+		{
+			"id": "cena1",
+			"builder": "trono",
+			"title": "O Trono",
+			"narration": "Sabia que tem gente que manda no dinheiro de todo mundo e faz o seu lanche encolher sem você nem ver?",
+			"overlay": {
+				"lines": [
+					{"text": "QUEM MANDA"},
+					{"text": "NO SEU DINHEIRO?", "accent": true}
+				],
+				"sub": "seu lanche encolhe e você nem vê",
+				"accent": "#f4c542"
+			}
+		},
+		{
+			"id": "cena2",
+			"builder": "inflacao",
+			"title": "A Impressora",
+			"narration": "Quando o governo tem o monopólio da moeda, ele cria dinheiro do nada e tira valor do trabalho de quem rala. É uma humilhação disfarçada: você trabalha mais, ganha menos poder de compra e ainda precisa pedir licença pra usar o que é seu.",
+			"overlay": {
+				"lines": [
+					{"text": "DINHEIRO"},
+					{"text": "DO NADA", "accent": true}
+				],
+				"sub": "impressora ligada • seu suor vira papel",
+				"accent": "#ff6a55"
+			}
+		},
+		{
+			"id": "cena3",
+			"builder": "circulo",
+			"title": "O Círculo",
+			"narration": "Mas dá pra virar o jogo criando um círculo fechado com Bitcoin. Quando os vizinhos trocam direto entre si — pão por maçã, serviço por ferramenta —, ninguém de fora consegue inflar a moeda nem chantagear a vila.",
+			"overlay": {
+				"lines": [
+					{"text": "CÍRCULO"},
+					{"text": "FECHADO", "accent": true}
+				],
+				"sub": "pão por maçã • serviço por ferramenta",
+				"accent": "#ffb340"
+			}
+		},
+		{
+			"id": "cena4",
+			"builder": "dignidade",
+			"title": "Dignidade",
+			"narration": "Paralela a essa humilhação do dinheiro estatal, uma rede fechada em Bitcoin devolve o que pertence a quem trabalha: regra clara, autonomia e dignidade de verdade. Não é só mágica de bloquinho — é liberdade na prática.",
+			"overlay": {
+				"lines": [
+					{"text": "REGRA CLARA."},
+					{"text": "AUTONOMIA."},
+					{"text": "DIGNIDADE.", "accent": true}
+				],
+				"sub": "liberdade na prática, sem pedir licença",
+				"accent": "#ffd66b"
+			}
+		},
+		{
+			"id": "cena5",
+			"builder": "cta",
+			"title": "O Chamado",
+			"narration": "Quem controla a moeda manda no seu dia. Bora montar seu círculo fechado? Salva o vídeo e manda pra quem precisa ver isso!",
+			"overlay": {
+				"lines": [
+					{"text": "MONTE O SEU"},
+					{"text": "CÍRCULO BITCOIN", "accent": true}
+				],
+				"sub": "SALVA O VÍDEO • MANDA PRA QUEM PRECISA",
+				"accent": "#f7931a",
+				"variant": "cta"
+			}
+		},
+		{
+			"id": "cena6",
+			"builder": "caos",
+			"title": "Caos no Reinado",
+			"narration": "Enquanto isso, onde a moeda é manipulada à força, o caos toma conta: preços fora de controle, confiança quebrada e o reinado afundando na própria confusão.",
+			"overlay": {
+				"lines": [
+					{"text": "CAOS NO", "accent": true},
+					{"text": "REINADO"}
+				],
+				"sub": "preços fora de controle • confiança quebrada",
+				"accent": "#ff3b30",
+				"variant": "chaos"
+			}
+		}
+	]
+}

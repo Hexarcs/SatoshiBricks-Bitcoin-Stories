@@ -1,0 +1,114 @@
+{
+	"schemaVersion": 1,
+	"id": "ElisaoVsSonegacao",
+	"slug": "elisao-vs-sonegacao",
+	"title": "Elisão vs. Sonegação",
+	"kicker": "ELISÃO VS. SONEGAÇÃO",
+	"width": 1080,
+	"height": 1920,
+	"fps": 30,
+	"paddingFrames": 12,
+	"audioDir": "audio",
+	"metaFile": "src/data/elisao-audios-meta.json",
+	"output": "out/elisao-vs-sonegacao.mp4",
+	"validationFrames": [
+		{"name": "zzz", "scene": "elisao_cena4", "at": 0.68},
+		{"name": "tanque", "scene": "elisao_cena5", "at": 0.62},
+		{"name": "hexarcs", "frame": 1743}
+	],
+	"voice": {
+		"id": "JBFqnCBsd6RMkjVDRZzb",
+		"model": "eleven_multilingual_v2"
+	},
+	"outro": {
+		"frames": 60,
+		"logo": "brand/hexarcs.png",
+		"tagline": "PLANEJAR NÃO É ESCONDER."
+	},
+	"scenes": [
+		{
+			"id": "elisao_cena1",
+			"builder": "elisaoConfusao",
+			"title": "Elisão vs. Sonegação",
+			"narration": "Muita gente confunde elisão fiscal com sonegação, mas no jogo real a diferença define o futuro do seu negócio.",
+			"overlay": {
+				"lines": [
+					{"text": "ELISÃO FISCAL"},
+					{"text": "NÃO É SONEGAÇÃO", "accent": true}
+				],
+				"sub": "a diferença define o futuro do negócio",
+				"accent": "#7ed957"
+			}
+		},
+		{
+			"id": "elisao_cena2",
+			"builder": "elisaoContador",
+			"title": "Usar a Regra a Seu Favor",
+			"narration": "Elisão fiscal é usar as regras do jogo de forma legal, organizar sua contabilidade e pagar o que é devido sem improviso nem achismo.",
+			"overlay": {
+				"lines": [
+					{"text": "USAR A REGRA"},
+					{"text": "A SEU FAVOR", "accent": true}
+				],
+				"sub": "contabilidade em dia • imposto devido",
+				"accent": "#7ed957"
+			}
+		},
+		{
+			"id": "elisao_cena3",
+			"builder": "sonegacaoBau",
+			"title": "Esconder é Risco",
+			"narration": "Já a sonegação é esconder operação ou omitir o que a lei exige. Isso cria passivo, bloqueio e dor de cabeça que não compensam.",
+			"overlay": {
+				"lines": [
+					{"text": "ESCONDER"},
+					{"text": "É RISCO", "accent": true}
+				],
+				"sub": "passivo • bloqueio • dor de cabeça",
+				"accent": "#ff6a55"
+			}
+		},
+		{
+			"id": "elisao_cena4",
+			"builder": "agenteZzz",
+			"title": "Zzz",
+			"narration": "Achou que resolveria peitando agente na porta ou achando que um 'Zzz' encerra a história? Na prática, a engrenagem não para aí.",
+			"overlay": {
+				"lines": [
+					{"text": "A ENGRENAGEM"},
+					{"text": "NÃO PARA", "accent": true}
+				],
+				"sub": "Zzz não encerra a história",
+				"accent": "#ffd66b"
+			}
+		},
+		{
+			"id": "elisao_cena5",
+			"builder": "reforcoTanque",
+			"title": "A Força Escala",
+			"narration": "Quando alguém tenta partir pra cima da força estatal, a resposta vem escalonada: reforços, cerco e até máquina pesada em blocos. A desproporção de força é gigante.",
+			"overlay": {
+				"lines": [
+					{"text": "A FORÇA"},
+					{"text": "ESCALA", "accent": true}
+				],
+				"sub": "reforços • cerco • máquina pesada",
+				"accent": "#ff6a55"
+			}
+		},
+		{
+			"id": "elisao_cena6",
+			"builder": "cabecaFria",
+			"title": "Cabeça Fria",
+			"narration": "Com registro claro, contador alinhado e sua loja operando com Bitcoin sem depender de intermediário travando caixa, você trabalha com muito mais cabeça fria.",
+			"overlay": {
+				"lines": [
+					{"text": "CABEÇA FRIA"},
+					{"text": "CAIXA LIVRE", "accent": true}
+				],
+				"sub": "registro claro • contador • ₿ direto",
+				"accent": "#7ed957"
+			}
+		}
+	]
+}

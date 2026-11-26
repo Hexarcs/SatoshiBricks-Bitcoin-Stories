@@ -5,9 +5,13 @@
   "type": "module",
   "scripts": {
     "audio": "node scripts/generate-audio.mjs",
+    "new-video": "node scripts/new-video.mjs",
+    "validate": "node scripts/validate-video.mjs",
+    "render:video": "node scripts/render-video.mjs",
     "start": "remotion studio src/index.ts",
     "typecheck": "tsc --noEmit",
-    "render": "remotion render src/index.ts ReiDaImpressora out/rei-da-impressora-com-audio.mp4",
+    "compositions": "remotion compositions src/index.ts",
+    "render": "node scripts/render-video.mjs rei-da-impressora",
     "tts": "node tts.mjs"
   },
   "dependencies": {

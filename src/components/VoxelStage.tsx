@@ -1,14 +1,14 @@
 import {useLayoutEffect, useRef} from 'react';
 import {useCurrentFrame, useVideoConfig} from 'remotion';
 import {drawScene} from '../engine/render';
-import {getBuilder} from '../engine/scenes';
+import type {SceneSpec} from '../engine/types';
 
 type VoxelStageProps = {
-	sceneId: string;
+	builder: (frame: number, duration: number) => SceneSpec;
 	duration: number;
 };
 
-export const VoxelStage = ({sceneId, duration}: VoxelStageProps) => {
+export const VoxelStage = ({builder, duration}: VoxelStageProps) => {
 	const frame = useCurrentFrame();
 	const {width, height} = useVideoConfig();
 	const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -18,9 +18,9 @@ export const VoxelStage = ({sceneId, duration}: VoxelStageProps) => {
 		if (!canvas) return;
 		const ctx = canvas.getContext('2d');
 		if (!ctx) return;
-		const spec = getBuilder(sceneId)(frame, duration);
+		const spec = builder(frame, duration);
 		drawScene(ctx, width, height, spec, frame);
-	}, [sceneId, frame, duration, width, height]);
+	}, [builder, frame, duration, width, height]);
 
 	return (
 		<canvas

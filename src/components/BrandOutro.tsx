@@ -23,7 +23,13 @@ const PARTICLES = Array.from({length: 46}, (_, i) => ({
 	speed: 0.12 + rand(i, 23) * 0.3,
 }));
 
-export const HexarcsOutro = () => {
+type BrandOutroProps = {
+	logo: string;
+	tagline: string;
+	frames: number;
+};
+
+export const BrandOutro = ({logo, tagline, frames}: BrandOutroProps) => {
 	const frame = useCurrentFrame();
 	const {fps, width} = useVideoConfig();
 
@@ -33,14 +39,19 @@ export const HexarcsOutro = () => {
 		config: {damping: 15, stiffness: 90, mass: 0.8},
 	});
 	const logoScale = interpolate(enter, [0, 1], [0.78, 1]);
-	const logoOpacity = interpolate(frame, [0, 9, 52, 60], [0, 1, 1, 0.94], {
+	const fadeStart = Math.max(10, frames - 8);
+	const logoOpacity = interpolate(frame, [0, 9, fadeStart, frames], [0, 1, 1, 0.94], {
 		extrapolateLeft: 'clamp',
 		extrapolateRight: 'clamp',
 	});
-	const taglineOpacity = interpolate(frame, [10, 22, 54, 60], [0, 1, 1, 0.85], {
-		extrapolateLeft: 'clamp',
-		extrapolateRight: 'clamp',
-	});
+	const tagStart = Math.max(8, Math.round(frames * 0.17));
+	const tagFade = Math.max(tagStart + 13, frames - 6);
+	const taglineOpacity = interpolate(
+		frame,
+		[tagStart, tagStart + 12, tagFade, frames],
+		[0, 1, 1, 0.85],
+		{extrapolateLeft: 'clamp', extrapolateRight: 'clamp'},
+	);
 	const halo = interpolate(enter, [0, 1], [0.15, 0.55]);
 
 	const logoSize = Math.min(700, width * 0.64);
@@ -100,7 +111,7 @@ export const HexarcsOutro = () => {
 				}}
 			>
 				<Img
-					src={staticFile('brand/hexarcs.png')}
+					src={staticFile(logo)}
 					style={{width: '100%', height: '100%', objectFit: 'contain'}}
 				/>
 			</div>
@@ -123,25 +134,25 @@ export const HexarcsOutro = () => {
 						background: 'linear-gradient(90deg, transparent, #f4c542, transparent)',
 					}}
 				/>
-				<div style={wordmark}>LIBERDADE NA PRÁTICA</div>
+				<div style={wordmark}>{tagline}</div>
 			</div>
 
-			{PARTICLES.map((p, i) => {
-				const active = frame > p.delay;
-				const drift = (frame - p.delay) * p.speed;
+			{PARTICLES.map((particle, i) => {
+				const active = frame > particle.delay;
+				const drift = (frame - particle.delay) * particle.speed;
 				const twinkle = 0.3 + 0.7 * Math.abs(Math.sin(frame * 0.11 + i));
 				return (
 					<div
 						key={i}
 						style={{
 							position: 'absolute',
-							left: `${p.x}%`,
-							top: `${(p.y - drift * 2 + 200) % 100}%`,
-							width: p.size,
-							height: p.size,
+							left: `${particle.x}%`,
+							top: `${(particle.y - drift * 2 + 200) % 100}%`,
+							width: particle.size,
+							height: particle.size,
 							borderRadius: '50%',
-							background: p.color,
-							boxShadow: `0 0 ${p.size * 2.4}px ${p.color}`,
+							background: particle.color,
+							boxShadow: `0 0 ${particle.size * 2.4}px ${particle.color}`,
 							opacity: active ? twinkle * 0.55 : 0,
 						}}
 					/>

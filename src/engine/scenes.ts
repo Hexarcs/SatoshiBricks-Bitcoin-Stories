@@ -1021,16 +1021,29 @@ export const buildCena6 = (frame: number, duration: number): SceneSpec => {
 };
 
 const BUILDERS: Record<string, (frame: number, duration: number) => SceneSpec> = {
+	// Nomes legados, mantidos para compatibilidade.
 	cena1: buildCena1,
 	cena2: buildCena2,
 	cena3: buildCena3,
 	cena4: buildCena4,
 	cena5: buildCena5,
 	cena6: buildCena6,
+	// Nomes semânticos usados pela config dos vídeos.
+	trono: buildCena1,
+	inflacao: buildCena2,
+	circulo: buildCena3,
+	dignidade: buildCena4,
+	cta: buildCena5,
+	caos: buildCena6,
 };
 
-export const getBuilder = (id: string) => {
-	const builder = BUILDERS[id];
+type Builder = (frame: number, duration: number) => SceneSpec;
+
+export const getBuilder = (
+	id: string,
+	customBuilders?: Record<string, Builder>,
+): Builder => {
+	const builder = customBuilders?.[id] ?? BUILDERS[id];
 	if (!builder) throw new Error(`Cena desconhecida: ${id}`);
 	return builder;
 };

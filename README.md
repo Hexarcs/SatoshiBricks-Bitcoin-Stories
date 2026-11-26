@@ -1,79 +1,152 @@
-# O Rei da Impressora — vídeo com narração
+# Template de vídeos voxel — Remotion
 
-Vídeo vertical 1080×1920 (9:16), 30 fps, renderizado com Remotion e uma
-mini-engine 3D própria em Canvas 2D (projeção perspectiva, painter's
-algorithm, voxels e câmera orbital). A narração em PT-BR é gerada com
-ElevenLabs (`eleven_multilingual_v2`) e sincronizada por cena.
+Vídeos verticais 1080×1920 (9:16), 30 fps, renderizados com Remotion e uma
+mini-engine 3D própria em **Canvas 2D** (projeção perspectiva, painter's
+algorithm, voxels, câmera orbital, partículas e billboards). A narração em
+PT-BR é gerada com ElevenLabs (`eleven_multilingual_v2`) e sincronizada
+por cena.
 
-## Saída
+O projeto agora tem três composições e uma estrutura de template:
+**motor congelado + config por vídeo + scripts de áudio/validação/render**.
 
-- `out/rei-da-impressora-com-audio.mp4` — vídeo final com narração.
-- `out/still-*.png` — frames de validação (cena principal, caos, Hexarcs).
-- `public/audio/cena1.mp3` … `cena6.mp3` — narração de cada cena.
-- `src/data/audios-meta.json` — durações medidas com `ffprobe`, início de
-  cada cena e duração total.
+## Saídas
+
+| Vídeo | Arquivo | Duração | Frames |
+|---|---|---|---|
+| O Rei da Impressora | `out/rei-da-impressora-com-audio.mp4` | 71,37 s | 2141 |
+| Lojista sem Split Payment | `out/lojista-sem-split-payment.mp4` | 61,43 s | 1843 |
+| Elisão vs. Sonegação | `out/elisao-vs-sonegacao.mp4` | 59,10 s | 1773 |
+
+Stills de validação:
+
+- Rei: `out/validation-cena-principal.png`, `out/validation-caos.png`,
+  `out/validation-hexarcs.png`.
+- Lojista: `out/lojista-sem-split-payment/validation/caixa-travado.png`,
+  `.../pagamento-bitcoin.png`, `.../hexarcs.png`.
+- Elisão: `out/elisao-vs-sonegacao/validation/zzz.png`,
+  `.../tanque.png`, `.../hexarcs.png`.
 
 ## Estrutura
 
 ```
-scripts/generate-audio.mjs   gera os MP3, mede com ffprobe e escreve o meta
-public/audio/                narração (staticFile no Remotion)
-public/brand/hexarcs.png     assinatura final (últimos 60 frames)
-src/Root.tsx                 composição ReiDaImpressora (duração dinâmica)
-src/ReiDaImpressora.tsx      Series com 6 cenas + outro de 2 s
-src/components/VoxelStage    canvas do motor 3D
-src/components/CaptionLayer  títulos, CTA e medidor de confiança
-src/components/HexarcsOutro  encerramento de marca (60 frames)
-src/engine/render.ts         projeção, faces, luz, partículas, billboards
-src/engine/scenes.ts         as 6 cenas animadas
-src/engine/kit.ts            rei, trono, impressora, vila, moeda etc.
-src/data/audios-meta.json    fonte das durações
+src/engine/                 motor 3D Canvas 2D + kit (congelado)
+src/components/             VoxelStage, CaptionLayer, BrandOutro
+src/video/                  VideoComposition genérica, tipos, timeline
+src/videos/index.ts         registro de vídeos (config + meta + builders)
+src/videos/rei-da-impressora/
+  video.config.json         roteiro, overlays, voz e outro
+  meta.json                 durações geradas pelo áudio
+src/videos/lojista-sem-split-payment/
+  video.config.json
+  scenes.ts / props.ts      seis cenas e objetos do lojista
+src/videos/elisao-vs-sonegacao/
+  video.config.json
+  scenes.ts / props.ts      seis cenas, agente, tanque e Zzz
+src/compositions/           wrappers de composição customizados
+src/Root.tsx                registra as composições
+public/videos/.../audio/    áudio do Rei (staticFile)
+public/audio/               áudio do Lojista (staticFile)
+scripts/generate-audio.mjs  TTS + ffprobe + meta por slug
+scripts/validate-video.mjs  config/meta/áudio/frames + stills
+scripts/render-video.mjs    render por slug
+scripts/new-video.mjs       scaffold de novo vídeo
+TEMPLATE.md                 guia do template
+PRESETS.md                  catálogo de cenas/objetos
+CLAUDE.md                   instruções para agentes
 ```
 
-## Cenas e narração
+## Cenas
 
-| Cena | Áudio | Duração medida | Frames (30 fps) |
-| --- | --- | --- | --- |
-| 1 — O Trono / lanche encolhendo | `cena1.mp3` | 5,851 s | 188 |
-| 2 — Impressora / dinheiro do nada | `cena2.mp3` | 14,864 s | 458 |
-| 3 — Círculo fechado | `cena3.mp3` | 13,322 s | 412 |
-| 4 — Regra, autonomia e dignidade | `cena4.mp3` | 14,472 s | 447 |
-| 5 — Chamada para ação | `cena5.mp3` | 7,758 s | 245 |
-| 6 — Caos no reinado | `cena6.mp3` | 10,632 s | 331 |
-| Hexarcs | silêncio | 2,000 s | 60 |
-| **Total** | | **71,367 s** | **2141** |
+### O Rei da Impressora
 
-Cada cena usa `Math.ceil(segundos × 30) + 12` frames (12 frames de respiro
-depois do fim do áudio). O total da composição é a soma exata das 6 cenas
-mais os 60 frames da Hexarcs.
+| Cena | Áudio | Segundos | Frames |
+|---|---|---|---|
+| 1 — O Trono / lanche encolhendo | `cena1.mp3` | 5,851 | 188 |
+| 2 — Impressora / dinheiro do nada | `cena2.mp3` | 14,864 | 458 |
+| 3 — Círculo fechado | `cena3.mp3` | 13,322 | 412 |
+| 4 — Regra, autonomia e dignidade | `cena4.mp3` | 14,472 | 447 |
+| 5 — Chamada para ação | `cena5.mp3` | 7,758 | 245 |
+| 6 — Caos no reinado | `cena6.mp3` | 10,632 | 331 |
+| Hexarcs | silêncio | 2,000 | 60 |
+| **Total** | | **71,367** | **2141** |
+
+### Lojista sem Split Payment
+
+| Cena | Áudio | Segundos | Frames |
+|---|---|---|---|
+| 1 — Caixa travado | `lojista_cena1.mp3` | 6,818 | 217 |
+| 2 — Split payment picotando | `lojista_cena2.mp3` | 10,475 | 327 |
+| 3 — Pagamento direto em ₿ | `lojista_cena3.mp3` | 9,273 | 291 |
+| 4 — Clareza e contador | `lojista_cena4.mp3` | 10,292 | 321 |
+| 5 — Elisão vs. sonegação | `lojista_cena5.mp3` | 9,378 | 294 |
+| 6 — CTA da loja | `lojista_cena6.mp3` | 10,684 | 333 |
+| Hexarcs | silêncio | 2,000 | 60 |
+| **Total** | | **61,433** | **1843** |
+
+### Elisão vs. Sonegação
+
+| Cena | Áudio | Segundos | Frames |
+|---|---|---|---|
+| 1 — Elisão ≠ sonegação | `elisao_cena1.mp3` | 7,184 | 228 |
+| 2 — Usar a regra a seu favor | `elisao_cena2.mp3` | 9,091 | 285 |
+| 3 — Esconder é risco | `elisao_cena3.mp3` | 8,908 | 280 |
+| 4 — Agente e Zzz | `elisao_cena4.mp3` | 8,255 | 260 |
+| 5 — Reforços e tanque | `elisao_cena5.mp3` | 11,285 | 351 |
+| 6 — Cabeça fria | `elisao_cena6.mp3` | 9,874 | 309 |
+| Hexarcs | silêncio | 2,000 | 60 |
+| **Total** | | **59,100** | **1773** |
+
+Cada cena usa `Math.ceil(segundos × fps) + paddingFrames` (12 frames de
+respiro). O total é a soma exata das cenas + 60 frames da Hexarcs.
 
 ## Comandos
 
 ```bash
-npm install                 # dependências do Remotion + SDK ElevenLabs
-npm run audio               # gera/atualiza os MP3 e o audios-meta.json
-npm run typecheck           # TypeScript
-npm run render              # renderiza out/rei-da-impressora-com-audio.mp4
+npm install
+npm run typecheck
+npm run compositions
+
+# áudio de um vídeo (só gera o que falta)
+npm run audio -- <slug>
+
+# validação completa (ffprobe, math de frames, typecheck e stills)
+npm run validate -- <slug>
+
+# render final (usa config.output)
+npm run render:video -- <slug>
+npm run render:video -- <slug> --crf=18 --concurrency=1
+
+# novo vídeo a partir de um existente
+npm run new-video -- <slug> --from=rei-da-impressora --title="Título"
 ```
 
-Para regerar todas as narrações:
+Atalho legado: `npm run render` renderiza o Rei.
 
-```bash
-node scripts/generate-audio.mjs --force
-```
+## Template
 
-O script lê `ELEVENLABS_API_KEY` e `ELEVENLABS_VOICE_ID` do ambiente ou do
-`.env`. Como o `.env` deste projeto só tinha a API key, foi usada a voz
-George (`JBFqnCBsd6RMkjVDRZzb`) como padrão — a mesma voz do teste
-`tts.mjs`. Para outra voz, basta definir `ELEVENLABS_VOICE_ID`.
+- `TEMPLATE.md` — fluxo, contrato da config, armadilhas e o que não mexer.
+- `PRESETS.md` — catálogo de cenas do Rei e do Lojista, objetos e contrato
+  de `SceneSpec`.
+- `CLAUDE.md` — regras para futuros agentes: ler só a config e o catálogo,
+  manter o motor congelado, não regerar áudio sem necessidade.
 
-## Validação
+## Áudio
 
-```bash
-npx remotion still src/index.ts ReiDaImpressora out/still-cena1.png --frame=70
-npx remotion still src/index.ts ReiDaImpressora out/still-cena6.png --frame=1920
-npx remotion still src/index.ts ReiDaImpressora out/still-outro.png --frame=2115
-```
+- Lê `ELEVENLABS_API_KEY` e `ELEVENLABS_VOICE_ID` do ambiente ou `.env`.
+- A voz padrão vem de `voice.id` na config; o env sobrescreve.
+- MP3 existentes são mantidos; use `--force` para regerar (consome
+  créditos).
+- O meta é a fonte de duração; não edite `durationInFrames` à mão.
+- Não há faixa de áudio no canvas: o áudio entra via `<Audio>` em cada
+  `Series.Sequence`.
+
+## Git e artefatos
+
+- Baseline: commit `033dfe0`.
+- `node_modules/`, `out/`, `.env`, logs e `rei-da-impressora/output/` são
+  ignorados.
+- O MP4 final fica fora do git; áudio/meta/config continuam versionáveis.
 
 O projeto Python original em `rei-da-impressora/` foi mantido intacto
-(apenas sua paleta de texturas e o logo da marca foram reaproveitados).
+(apenas paleta de texturas e logo foram reaproveitados). A engine do
+template é a versão Remotion/Canvas 2D, não Three.js.

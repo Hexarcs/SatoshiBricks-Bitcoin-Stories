@@ -6,8 +6,8 @@ import {
 	useCurrentFrame,
 	useVideoConfig,
 } from 'remotion';
-import {KICKER, OVERLAYS} from '../data/overlays';
-import {NARRATION_FRAMES, SCENES, TOTAL_FRAMES, sceneAt} from '../data/timeline';
+import {sceneAt} from '../video/timeline';
+import type {VideoConfig, VideoMeta} from '../video/types';
 
 const FONT =
 	"'Liberation Sans Narrow', 'DejaVu Sans Condensed', 'DejaVu Sans', sans-serif";
@@ -18,19 +18,26 @@ const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(ma
 const textShadow =
 	'0 7px 0 rgba(0, 0, 0, 0.24), 0 12px 34px rgba(0, 0, 0, 0.68)';
 
-export const CaptionLayer = () => {
+type CaptionLayerProps = {
+	config: VideoConfig;
+	meta: VideoMeta;
+};
+
+export const CaptionLayer = ({config, meta}: CaptionLayerProps) => {
 	const frame = useCurrentFrame();
 	const {fps, width} = useVideoConfig();
 
-	if (frame >= NARRATION_FRAMES) {
+	if (frame >= meta.narrationFrames) {
 		return null;
 	}
 
-	const scene = sceneAt(frame);
-	const overlay = OVERLAYS[scene.id] ?? OVERLAYS.cena1;
+	const scene = sceneAt(meta, frame);
+	const sceneConfig = config.scenes.find((item) => item.id === scene.id);
+	if (!sceneConfig) return null;
+	const overlay = sceneConfig.overlay;
 	const local = frame - scene.startFrame;
 	const duration = scene.durationInFrames;
-	const sceneIndex = SCENES.findIndex((item) => item.id === scene.id);
+	const sceneIndex = meta.scenes.findIndex((item) => item.id === scene.id);
 
 	const enter = spring({
 		frame: local,
@@ -53,7 +60,7 @@ export const CaptionLayer = () => {
 	const subOpacity = clamp(subEnter, 0, 1) * exit;
 	const subTranslate = interpolate(subEnter, [0, 1], [20, 0]);
 
-	const globalProgress = clamp(frame / TOTAL_FRAMES, 0, 1);
+	const globalProgress = clamp(frame / meta.totalFrames, 0, 1);
 
 	const chaos = overlay.variant === 'chaos';
 	const cta = overlay.variant === 'cta';
@@ -126,7 +133,7 @@ export const CaptionLayer = () => {
 							whiteSpace: 'nowrap',
 						}}
 					>
-						{KICKER}
+						{config.kicker}
 					</div>
 					<div
 						style={{
@@ -139,7 +146,7 @@ export const CaptionLayer = () => {
 						}}
 					>
 						{`${String(sceneIndex + 1).padStart(2, '0')} / ${String(
-							SCENES.length,
+							meta.scenes.length,
 						).padStart(2, '0')}`}
 					</div>
 				</div>

@@ -1,0 +1,115 @@
+{
+	"schemaVersion": 1,
+	"id": "LojistaSemSplitPayment",
+	"slug": "lojista-sem-split-payment",
+	"title": "Lojista sem Split Payment",
+	"kicker": "LOJISTA SEM SPLIT PAYMENT",
+	"width": 1080,
+	"height": 1920,
+	"fps": 30,
+	"paddingFrames": 12,
+	"audioDir": "audio",
+	"metaFile": "src/data/lojista-audios-meta.json",
+	"output": "out/lojista-sem-split-payment.mp4",
+	"validationFrames": [
+		{"name": "caixa-travado", "scene": "lojista_cena1", "at": 0.32},
+		{"name": "pagamento-bitcoin", "scene": "lojista_cena3", "at": 0.5},
+		{"name": "hexarcs", "frame": 1813}
+	],
+	"voice": {
+		"id": "JBFqnCBsd6RMkjVDRZzb",
+		"model": "eleven_multilingual_v2"
+	},
+	"outro": {
+		"frames": 60,
+		"logo": "brand/hexarcs.png",
+		"tagline": "BITCOIN DIRETO. CAIXA LIVRE."
+	},
+	"scenes": [
+		{
+			"id": "lojista_cena1",
+			"builder": "caixaTravado",
+			"title": "Caixa Travado",
+			"narration": "Você vende na sua loja online, o cliente paga na hora, mas o dinheiro fica preso ou picotado no meio do caminho?",
+			"overlay": {
+				"lines": [
+					{"text": "O DINHEIRO"},
+					{"text": "FICOU PRESO?", "accent": true}
+				],
+				"sub": "venda paga • caixa travado",
+				"accent": "#f4c542"
+			}
+		},
+		{
+			"id": "lojista_cena2",
+			"builder": "splitPicotando",
+			"title": "Split Payment Picotando",
+			"narration": "No modelo tradicional com split payment e intermediários, retenções automáticas e bloqueios travam o caixa de quem está vendendo e seguram o capital de giro.",
+			"overlay": {
+				"lines": [
+					{"text": "SPLIT PAYMENT"},
+					{"text": "PICOTA O CAIXA", "accent": true}
+				],
+				"sub": "retenções • bloqueios • taxas no caminho",
+				"accent": "#ff6a55"
+			}
+		},
+		{
+			"id": "lojista_cena3",
+			"builder": "pagamentoDireto",
+			"title": "Pagamento Direto em Bitcoin",
+			"narration": "Quando a sua loja aceita Bitcoin direto, o pagamento cai limpo na sua conta, sem atravessador segurando saldo nem surpresa no meio da operação.",
+			"overlay": {
+				"lines": [
+					{"text": "BITCOIN"},
+					{"text": "DIRETO NA CONTA", "accent": true}
+				],
+				"sub": "sem atravessador • sem surpresa",
+				"accent": "#f7931a"
+			}
+		},
+		{
+			"id": "lojista_cena4",
+			"builder": "contadorClareza",
+			"title": "Clareza e Contador",
+			"narration": "Receber em Bitcoin não é bagunça nem sonegação: é ter clareza do que entra e organizar os registros para o contador apurar e pagar o imposto certo na lei.",
+			"overlay": {
+				"lines": [
+					{"text": "CLAREZA"},
+					{"text": "PARA O CONTADOR", "accent": true}
+				],
+				"sub": "registre e pague o imposto certo",
+				"accent": "#7ed957"
+			}
+		},
+		{
+			"id": "lojista_cena5",
+			"builder": "elisaoSonegacao",
+			"title": "Elisão vs. Sonegação",
+			"narration": "Elisão fiscal é planejamento legal dentro da regra; sonegação é esconder operação e arriscar dor de cabeça desnecessária pro seu negócio.",
+			"overlay": {
+				"lines": [
+					{"text": "ELISÃO LEGAL", "accent": true},
+					{"text": "NÃO É SONEGAÇÃO"}
+				],
+				"sub": "planejar não é esconder",
+				"accent": "#7ed957"
+			}
+		},
+		{
+			"id": "lojista_cena6",
+			"builder": "ctaLoja",
+			"title": "CTA da Loja em Bitcoin",
+			"narration": "Quer montar uma loja online com Bitcoin sem depender de intermediário travando seu caixa? Testa grátis até cinquenta produtos ou começa com sete dias liberados.",
+			"overlay": {
+				"lines": [
+					{"text": "SUA LOJA"},
+					{"text": "EM BITCOIN", "accent": true}
+				],
+				"sub": "TESTE GRÁTIS • 50 PRODUTOS • 7 DIAS",
+				"accent": "#f7931a",
+				"variant": "cta"
+			}
+		}
+	]
+}
